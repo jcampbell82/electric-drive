@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://b4rsi7dsttwah"]
+
+[ext_resource type="Script" uid="uid://15bj5br240bg" path="res://scripts/title_screen.gd" id="1_s4lrb"]
+[ext_resource type="Texture2D" uid="uid://bagkbhq3mp0gp" path="res://assets/TitleScreen.jpg" id="2_mgrm8"]
+[ext_resource type="AudioStream" uid="uid://evnx4p4v1flq" path="res://audio/music/menu.wav" id="3_dc4i4"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s4lrb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(644, 363)
+texture = ExtResource("2_mgrm8")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_dc4i4")
+volume_db = -12.404
+autoplay = true

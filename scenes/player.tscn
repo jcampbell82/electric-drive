@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cnsn76wnyleum"]
+
+[ext_resource type="Script" uid="uid://22qfvcu7jc4w" path="res://scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://cit2qt7genlyu" path="res://assets/SpriteStand.png" id="2_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
+size = Vector2(34, 158)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dqkch"]
+radius = 17.0
+height = 122.0
+
+[node name="player" type="CharacterBody2D"]
+position = Vector2(0, -30)
+script = ExtResource("1_4flbx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_qhqgy")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CapsuleShape2D_dqkch")

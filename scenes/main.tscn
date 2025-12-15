@@ -1,0 +1,142 @@
+[gd_scene load_steps=18 format=3 uid="uid://gx818sfj881r"]
+
+[ext_resource type="Script" uid="uid://dn61hhtm5x0rl" path="res://scripts/main.gd" id="1_tipki"]
+[ext_resource type="Texture2D" uid="uid://ckwgsdwaeqvu4" path="res://assets/Background.png" id="2_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cnsn76wnyleum" path="res://scenes/player.tscn" id="3_choun"]
+[ext_resource type="Texture2D" uid="uid://cjxsnrmj7pfq8" path="res://assets/PlatformMain.png" id="3_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://cit2qt7genlyu" path="res://assets/SpriteStand.png" id="4_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://ca68upl8nmmvs" path="res://scenes/Bullet.tscn" id="5_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://ba4tnyo4k8ymt" path="res://assets/bullet.png" id="6_85g3d"]
+[ext_resource type="PackedScene" uid="uid://bombl0a5cyrhr" path="res://scenes/emitter.tscn" id="6_trceg"]
+[ext_resource type="PackedScene" uid="uid://dtf0vigijqsmq" path="res://scenes/hazard_spawner.tscn" id="7_a8y0u"]
+[ext_resource type="Script" uid="uid://dlqysua4yrp46" path="res://scripts/hud.gd" id="8_jkv2x"]
+[ext_resource type="AudioStream" uid="uid://cna06i07p51yu" path="res://audio/music/game.wav" id="11_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://crg5mspaph60r" path="res://assets/PlatformSmall.png" id="13_trceg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eb6dy"]
+size = Vector2(1124.031, 53.835815)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trceg"]
+size = Vector2(22, 159)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tipki"]
+radius = 21.0
+height = 158.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_choun"]
+radius = 16.03122
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8y0u"]
+size = Vector2(339, 32)
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_tipki")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(643.10004, 363.15)
+scale = Vector2(0.6665625, 0.66453695)
+texture = ExtResource("2_85g3d")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(640, 550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1.5, -6.174988)
+scale = Vector2(0.645, 0.365)
+shape = SubResource("RectangleShape2D_eb6dy")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(0, 6.1035156e-05)
+scale = Vector2(0.645, 0.365)
+texture = ExtResource("3_ya4ey")
+
+[node name="player" parent="." instance=ExtResource("3_choun")]
+position = Vector2(638, 486.99997)
+scale = Vector2(0.57, 0.57)
+
+[node name="Sprite2D2" type="Sprite2D" parent="player"]
+visible = false
+position = Vector2(0, -44)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("4_ya4ey")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="player"]
+visible = false
+position = Vector2(0, -44)
+shape = SubResource("RectangleShape2D_trceg")
+
+[node name="Hitbox2" type="Area2D" parent="player"]
+visible = false
+position = Vector2(1, -49)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Hitbox2"]
+visible = false
+position = Vector2(-1, 5)
+shape = SubResource("CapsuleShape2D_tipki")
+
+[node name="Bullet" parent="." instance=ExtResource("5_eb6dy")]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Bullet"]
+visible = false
+position = Vector2(0, -3.8146973e-06)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("6_85g3d")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Bullet"]
+visible = false
+shape = SubResource("CircleShape2D_choun")
+
+[node name="emitter" parent="." instance=ExtResource("6_trceg")]
+
+[node name="telegraph" type="Sprite2D" parent="emitter"]
+
+[node name="HazardSpawner" parent="." instance=ExtResource("7_a8y0u")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("8_jkv2x")
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 41.0
+offset_bottom = 41.0
+
+[node name="TimerLabel" type="Label" parent="UI/HUD"]
+layout_mode = 0
+offset_right = 183.0
+offset_bottom = 91.0
+
+[node name="ScoreLabel" type="Label" parent="UI/HUD"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 40.0
+offset_bottom = 53.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_eb6dy")
+volume_db = -20.037
+autoplay = true
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(-150, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3"]
+position = Vector2(395, 6)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("13_trceg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(395, -3)
+shape = SubResource("RectangleShape2D_a8y0u")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(647, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2"]
+position = Vector2(395, 6)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("13_trceg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(395, -3)
+shape = SubResource("RectangleShape2D_a8y0u")

@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://ecdmpfnkkp3s"]
+
+[ext_resource type="Script" uid="uid://bqn4fdq56pp8a" path="res://scripts/intro.gd" id="1_yjqpq"]
+[ext_resource type="VideoStream" uid="uid://17alv10ewqb7" path="res://assets/Opening.ogv" id="2_4bx60"]
+
+[node name="Intro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yjqpq")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+stream = ExtResource("2_4bx60")
+expand = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Press any key to skip"

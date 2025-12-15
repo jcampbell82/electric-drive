@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dtf0vigijqsmq"]
+
+[ext_resource type="Script" uid="uid://d4aqwsareuel4" path="res://scripts/hazard_spawner.gd" id="1_30ctp"]
+
+[node name="HazardSpawner" type="Node2D"]
+script = ExtResource("1_30ctp")
